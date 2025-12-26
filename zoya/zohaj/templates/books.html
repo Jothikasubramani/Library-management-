@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Books List</h2>
+<table>
+<tr>
+    <th>ID</th><th>Book</th><th>Author</th><th>Year</th><th>Status</th><th>Action</th>
+</tr>
+{% for b in books %}
+<tr>
+    <td>{{ b.id }}</td>
+    <td>{{ b.book_name }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.published_year }}</td>
+    <td>{{ b.status }}</td>
+    <td>
+        {% if b.status == "Available" %}
+            <a href="{% url 'rent_book' b.id %}" class="btn rent">Rent</a>
+        {% else %}
+            Rented
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Currently Rented Books</h2>
+<table>
+<tr><th>Book</th><th>Customer</th><th>Phone</th><th>Due Date</th><th>Action</th></tr>
+{% for r in rented %}
+<tr>
+    <td>{{ r.book.book_name }}</td>
+    <td>{{ r.customer_name }}</td>
+    <td>{{ r.customer_phone }}</td>
+    <td>{{ r.due_date }}</td>
+    <td><a href="{% url 'return_book' r.id %}" class="btn return">Return</a></td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No rented books</td></tr>
+{% endfor %}
+</table>
+
+{% endblock %}

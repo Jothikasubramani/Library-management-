@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Rent Book</h2>
+<p><strong>Book:</strong> {{ book.book_name }}</p>
+<p><strong>Author:</strong> {{ book.author }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="customer_name" placeholder="Your Name" required><br><br>
+    <input type="text" name="customer_phone" placeholder="Phone Number" required minlength="10" maxlength="10"><br><br>
+    <button class="btn rent">Confirm Rent</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add New Book (Admin Only)</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="book_name" placeholder="Book Name" required><br><br>
+    <input type="text" name="author" placeholder="Author Name" required><br><br>
+    <input type="number" name="published_year" placeholder="Published Year" required><br><br>
+    <button class="btn bill">Add Book</button>
+</form>
+
+{% endblock %}

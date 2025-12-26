@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+                    url("https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=1950&q=80") no-repeat center center;
+        background-size: cover;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .hero p {
+        font-size: 24px;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    }
+
+    .btn.bill {
+        padding: 12px 30px;
+        font-size: 20px;
+        background-color: #ff9800;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        transition: 0.3s;
+    }
+
+    .btn.bill:hover {
+        background-color: #e68900;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="hero">
+    <h1>Zoya's Library Management System</h1>
+    <p>Rent and return books easily</p>
+    <a href="/books/" class="btn bill">View Books</a>
+</div>
+{% endblock %}

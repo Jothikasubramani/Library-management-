@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zoya Library Management</title>
+    <style>
+        body { font-family: Arial; margin: 0; background: #f4f6f9; }
+        nav { background: #222; padding: 15px; }
+        nav a { color: white; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        .container { padding: 30px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #333; color: white; }
+        .btn { padding: 8px 15px; color: white; text-decoration: none; border-radius: 4px; }
+        .rent { background: green; }
+        .return { background: orange; }
+        .bill { background: #2196f3; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/books/">Books</a>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
